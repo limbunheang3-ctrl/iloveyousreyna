@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine 💖</title>
+
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffe6ea;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            width: 100%;
+        }
+
+        img {
+            width: 220px;
+            max-width: 80%;
+            margin-bottom: 20px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #e63946;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #yes {
+            background-color: #e63946;
+            color: white;
+            margin-right: 20px;
+        }
+
+        #no {
+            background-color: #cccccc;
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+    <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-piano-227.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <!-- ❤️ Your Image -->
+    <img src="https://i.imgur.com/AJn5s3w.jpeg" alt="Valentine">
+
+    <h1>Will you be my Valentine? Kbeb ❤️</h1>
+
+    <button id="yes" onclick="yesClicked()">Yes</button>
+    <button id="no" ontouchstart="moveNo()" onmouseover="moveNo()">No</button>
+
+</div>
+
+<script>
+    function yesClicked() {
+        const music = document.getElementById("bgMusic");
+        music.play();
+
+        document.body.innerHTML = `
+            <div style="
+                height:100vh;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                background:#ffe6ea;
+                font-family:Arial;
+                text-align:center;
+            ">
+                <h1 style="color:#e63946;">
+                    Yayyy 💖💖💖<br>
+                    Happy Valentine’s Day!
+                </h1>
+            </div>
+        `;
+    }
+
+    function moveNo() {
+        const button = document.getElementById("no");
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 60);
+        button.style.left = x + "px";
+        button.style.top = y + "px";
+    }
+</script>
+
+</body>
+</html>
